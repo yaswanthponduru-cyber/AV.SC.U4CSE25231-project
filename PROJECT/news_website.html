@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Chronicle</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Franklin+Gothic+Medium&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #121212;
+    --dark: #1a1a1a;
+    --mid: #555555;
+    --light-mid: #888;
+    --border: #e2e2e2;
+    --light-bg: #f7f7f5;
+    --accent: #c0392b;
+    --paper: #fffff8;
+    --serif: 'Playfair Display', Georgia, serif;
+    --body-serif: 'Source Serif 4', Georgia, serif;
+    --sans: 'Franklin Gothic Medium', 'Franklin Gothic', 'ITC Franklin Gothic', Arial Narrow, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--body-serif);
+    background: var(--paper);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  
+  .top-bar {
+    background: var(--black);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 6px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .top-bar a { color: #aaa; text-decoration: none; }
+  .top-bar a:hover { color: #fff; }
+  .top-bar-center { display: flex; gap: 20px; }
+
+ 
+  header {
+    border-bottom: 2px solid var(--black);
+    background: var(--paper);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+  }
+
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .date-weather {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--mid);
+    letter-spacing: .04em;
+  }
+
+  .masthead {
+    text-align: center;
+    flex: 1;
+  }
+
+  .masthead h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 900;
+    letter-spacing: -.02em;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .masthead .tagline {
+    font-family: var(--body-serif);
+    font-style: italic;
+    font-size: 11px;
+    color: var(--mid);
+    margin-top: 3px;
+    letter-spacing: .05em;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn-subscribe {
+    background: var(--black);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-subscribe:hover { background: var(--accent); }
+
+  .btn-login {
+    background: transparent;
+    border: 1px solid var(--black);
+    color: var(--black);
+    padding: 7px 15px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  
+  nav {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--black);
+    text-decoration: none;
+    padding: 8px 14px;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: border-color .15s;
+  }
+  nav a:hover, nav a.active { border-bottom-color: var(--black); }
+  nav a.active { font-weight: 700; }
+
+  
+  .breaking {
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 8px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    overflow: hidden;
+  }
+  .breaking-label {
+    background: #fff;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .1em;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+  .breaking-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+  
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    grid-template-rows: auto auto;
+    gap: 0;
+    border-bottom: 2px solid var(--black);
+    padding: 28px 0 24px;
+  }
+
+  .hero-main {
+    padding-right: 28px;
+    border-right: 1px solid var(--border);
+    grid-row: 1 / 3;
+  }
+
+  .hero-main .section-label {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .hero-main h2 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -.02em;
+  }
+
+  .hero-main .dek {
+    font-size: 18px;
+    color: var(--mid);
+    margin-bottom: 18px;
+    font-weight: 300;
+    line-height: 1.55;
+  }
+
+  .hero-main .byline {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .hero-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6741 50%, #8b7355 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6741 60%, #8b7355 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .hero-img-placeholder .caption {
+    font-family: var(--body-serif);
+    font-size: 11px;
+    font-style: italic;
+    color: rgba(255,255,255,.75);
+  }
+
+  .hero-aside {
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .aside-story {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .aside-story:first-child { padding-top: 0; }
+  .aside-story:last-child { border-bottom: none; }
+
+  .aside-story .section-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .aside-story h3 {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .aside-story h3:hover { text-decoration: underline; }
+
+  .aside-story p {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0 16px;
+  }
+  .section-header h2 {
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--black);
+    white-space: nowrap;
+  }
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  
+  .mid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 28px;
+  }
+
+  .story-card {
+    padding: 0 24px 0 0;
+    border-right: 1px solid var(--border);
+  }
+  .story-card:last-child { border-right: none; padding-right: 0; padding-left: 24px; }
+  .story-card:nth-child(2) { padding-left: 24px; }
+
+  .story-card .section-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .story-img-placeholder {
+    width: 100%;
+    aspect-ratio: 3/2;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .story-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .story-card h3:hover { text-decoration: underline; }
+
+  .story-card p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .story-card .byline {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--light-mid);
+  }
+
+  
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 0;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+  }
+
+  .opinion-section {
+    padding-right: 32px;
+    border-right: 1px solid var(--border);
+  }
+
+  .opinion-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .opinion-piece {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .opinion-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .opinion-piece .opinion-text .author {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 4px;
+  }
+
+  .opinion-piece h4 {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .opinion-piece h4:hover { text-decoration: underline; }
+
+  .trending-section {
+    padding-left: 32px;
+  }
+
+  .trending-list { list-style: none; counter-reset: trending; }
+  .trending-item {
+    counter-increment: trending;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .trending-item:first-child { padding-top: 0; }
+  .trending-item:last-child { border-bottom: none; }
+
+  .trending-item::before {
+    content: counter(trending);
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--border);
+    line-height: 1;
+    min-width: 28px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .trending-item h4 {
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .trending-item h4:hover { text-decoration: underline; }
+
+  .trending-item .section-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  
+  .bottom-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 2px solid var(--black);
+    padding-top: 24px;
+    margin-bottom: 48px;
+  }
+
+  .bottom-card {
+    padding-right: 24px;
+    border-right: 1px solid var(--border);
+  }
+  .bottom-card:last-child { border-right: none; padding-right: 0; padding-left: 0; }
+  .bottom-card:not(:first-child) { padding-left: 24px; }
+
+  .bottom-card .section-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .bottom-card h4 {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .bottom-card h4:hover { text-decoration: underline; }
+
+  .bottom-card p {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  
+  .newsletter-bar {
+    background: var(--black);
+    color: #fff;
+    padding: 36px 0;
+    margin-bottom: 48px;
+  }
+
+  .newsletter-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .newsletter-copy h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .newsletter-copy p {
+    font-size: 14px;
+    color: #aaa;
+  }
+
+  .newsletter-form {
+    display: flex;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .newsletter-form input {
+    padding: 12px 18px;
+    font-family: var(--body-serif);
+    font-size: 14px;
+    border: 1px solid #444;
+    background: #1e1e1e;
+    color: #fff;
+    width: 280px;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: #666; }
+  .newsletter-form input:focus { border-color: #888; }
+
+  .newsletter-form button {
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .newsletter-form button:hover { background: #a93226; }
+
+  
+  footer {
+    background: var(--light-bg);
+    border-top: 2px solid var(--black);
+    padding: 36px 0;
+  }
+
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  .footer-col h5 {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 8px; }
+  .footer-col a {
+    font-family: var(--body-serif);
+    font-size: 13px;
+    color: var(--mid);
+    text-decoration: none;
+  }
+  .footer-col a:hover { color: var(--black); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--light-mid);
+    text-align: center;
+  }
+
+  
+  a { color: inherit; text-decoration: none; cursor: pointer; }
+  a:hover { color: var(--black); }
+
+  .read-more {
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid currentColor;
+    color: var(--mid);
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .read-more:hover { color: var(--black); }
+
+ 
+  .img-world   { background: linear-gradient(135deg, #1a3a4c 0%, #2d6a7d 100%); }
+  .img-science { background: linear-gradient(135deg, #0d2b45 0%, #1a5276 40%, #2471a3 100%); }
+  .img-culture { background: linear-gradient(135deg, #4a1942 0%, #7d3c98 60%, #c39bd3 100%); }
+  .img-tech    { background: linear-gradient(135deg, #1c2833 0%, #212f3d 50%, #2e4057 100%); }
+  .img-sports  { background: linear-gradient(135deg, #1e8449 0%, #27ae60 100%); }
+  .img-hero    { background: linear-gradient(160deg, #1a252f 0%, #2e4057 40%, #4a6741 100%); }
+
+  .img-label {
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+  .img-label span {
+    font-family: var(--body-serif);
+    font-style: italic;
+    font-size: 11px;
+    color: rgba(255,255,255,.65);
+  }
+
+  
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-main, .hero-aside, .mid-grid, .two-col, .bottom-row {
+    animation: fadeUp .5s ease both;
+  }
+  .hero-aside { animation-delay: .1s; }
+  .mid-grid   { animation-delay: .2s; }
+  .two-col    { animation-delay: .3s; }
+  .bottom-row { animation-delay: .4s; }
+
+  
+  @media (max-width: 900px) {
+    .hero              { grid-template-columns: 1fr; }
+    .hero-main         { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 24px; grid-row: auto; }
+    .hero-aside        { padding-left: 0; }
+    .mid-grid          { grid-template-columns: 1fr; }
+    .story-card        { border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 20px; margin-bottom: 20px; }
+    .story-card:last-child { padding-left: 0; }
+    .two-col           { grid-template-columns: 1fr; }
+    .opinion-section   { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 24px; }
+    .trending-section  { padding-left: 0; }
+    .bottom-row        { grid-template-columns: 1fr 1fr; }
+    .footer-cols       { grid-template-columns: repeat(2, 1fr); }
+    .newsletter-inner  { flex-direction: column; align-items: flex-start; }
+    .header-actions .btn-login { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .top-bar-center    { display: none; }
+    .opinion-grid      { grid-template-columns: 1fr; }
+    .bottom-row        { grid-template-columns: 1fr; }
+    .footer-cols       { grid-template-columns: 1fr; }
+    .newsletter-form   { flex-direction: column; width: 100%; }
+    .newsletter-form input { width: 100%; }
+    .header-top        { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="top-bar">
+  <span class="date-weather">Monday, June 1, 2026 · Hyderabad 34°C ☁</span>
+  <div class="top-bar-center">
+    <a href="#">U.S.</a><a href="#">World</a><a href="#">Tech</a><a href="#">Science</a>
+    <a href="#">Health</a><a href="#">Sports</a><a href="#">Arts</a>
+  </div>
+  <a href="#">Gift Subscriptions</a>
+</div>
+
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="date-weather">Monday, June 1, 2026</div>
+      <div class="masthead">
+        <h1>The Daily Chronicle</h1>
+        <div class="tagline">All the News That's Fit to Print</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-login">Log In</button>
+        <button class="btn-subscribe">Subscribe</button>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">U.S.</a>
+      <a href="#">World</a>
+      <a href="#">Politics</a>
+      <a href="#">Business</a>
+      <a href="#">Technology</a>
+      <a href="#">Science</a>
+      <a href="#">Health</a>
+      <a href="#">Sports</a>
+      <a href="#">Arts</a>
+      <a href="#">Opinion</a>
+      <a href="#">Climate</a>
+      <a href="#">Food</a>
+      <a href="#">Travel</a>
+    </nav>
+  </div>
+</header>
+
+
+<div class="breaking">
+  <span class="breaking-label">Breaking</span>
+  <span class="breaking-text">Global climate summit reaches landmark accord on carbon neutrality targets for 2035 — leaders from 140 nations sign historic agreement in Geneva</span>
+</div>
+
+
+<div class="container">
+
+  
+  <section class="hero">
+
+    <article class="hero-main">
+      <div style="position:relative;margin-bottom:12px;">
+        <img src="https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=900&auto=format&fit=crop" alt="Climate Summit" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:14px 14px 10px;">
+          <span style="font-family:var(--body-serif);font-style:italic;font-size:11px;color:rgba(255,255,255,.78);">Delegates at the Geneva summit hall, June 2026 · Chronicle Photo</span>
+        </div>
+      </div>
+      <span class="section-label">World</span>
+      <h2>Nations Agree to Phase Out Fossil Fuels by 2040 in Sweeping Climate Deal</h2>
+      <p class="dek">In a rare moment of global consensus, world leaders approved the most ambitious climate pact in history, pledging binding emissions cuts and a $500 billion transition fund for developing nations.</p>
+      <span class="byline">By Eleanor Whitmore · Published June 1, 2026 · 8 min read</span>
+      <br><a href="#" class="read-more">Continue Reading →</a>
+    </article>
+
+    <aside class="hero-aside">
+      <article class="aside-story">
+        <span class="section-label">Politics</span>
+        <h3>Senate Passes Sweeping Infrastructure Package in Rare Bipartisan Vote</h3>
+        <p>The $1.2 trillion bill allocates funding for roads, bridges, water systems, and a new national broadband initiative.</p>
+      </article>
+      <article class="aside-story">
+        <span class="section-label">Technology</span>
+        <h3>Anthropic Releases New AI Model Capable of Advanced Scientific Reasoning</h3>
+        <p>Researchers say the model can solve complex mathematical proofs and assist in drug discovery at unprecedented speed.</p>
+      </article>
+      <article class="aside-story">
+        <span class="section-label">Health</span>
+        <h3>WHO Declares End to Mpox Global Emergency After Vaccination Drive</h3>
+        <p>A coordinated global vaccination effort in 78 countries has driven infection rates below epidemic thresholds.</p>
+      </article>
+      <article class="aside-story">
+        <span class="section-label">Business</span>
+        <h3>Markets Hit Record Highs as Fed Signals Rate Cuts Through Year-End</h3>
+        <p>The S&amp;P 500 crossed 6,400 for the first time amid optimism over easing monetary policy.</p>
+      </article>
+    </aside>
+
+  </section>
+
+ 
+  <div class="section-header"><h2>Latest News</h2></div>
+  <div class="mid-grid">
+
+    <article class="story-card">
+      <div style="position:relative;margin-bottom:12px;">
+        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&auto=format&fit=crop" alt="Ukraine Russia talks" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.5));padding:10px;">
+          <span style="font-family:var(--body-serif);font-style:italic;font-size:11px;color:rgba(255,255,255,.75);">Kyiv, Ukraine · AP</span>
+        </div>
+      </div>
+      <span class="section-label">World</span>
+      <h3>Ukraine and Russia Hold First Direct Talks in Four Years</h3>
+      <p>Delegations met in Istanbul under UN mediation, raising cautious hopes for a ceasefire framework before winter.</p>
+      <span class="byline">By Marcus Lindgren</span>
+    </article>
+
+    <article class="story-card">
+      <div style="position:relative;margin-bottom:12px;">
+        <img src="https://images.unsplash.com/photo-1507413245164-6160d8298b31?w=600&auto=format&fit=crop" alt="CERN Physics" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.5));padding:10px;">
+          <span style="font-family:var(--body-serif);font-style:italic;font-size:11px;color:rgba(255,255,255,.75);">CERN, Geneva · Reuters</span>
+        </div>
+      </div>
+      <span class="section-label">Science</span>
+      <h3>CERN Physicists Announce Possible Detection of Fifth Fundamental Force</h3>
+      <p>Preliminary data from new collider experiments suggest an anomalous particle interaction that could rewrite physics textbooks.</p>
+      <span class="byline">By Dr. Priya Rao</span>
+    </article>
+
+    <article class="story-card">
+      <div style="position:relative;margin-bottom:12px;">
+        <img src="https://images.unsplash.com/photo-1541367777708-7905fe3296c0?w=600&auto=format&fit=crop" alt="AI Art Exhibition" style="width:100%;aspect-ratio:3/2;object-fit:cover;display:block;">
+        <div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.5));padding:10px;">
+          <span style="font-family:var(--body-serif);font-style:italic;font-size:11px;color:rgba(255,255,255,.75);">Metropolitan Museum · Chronicle</span>
+        </div>
+      </div>
+      <span class="section-label">Arts & Culture</span>
+      <h3>Metropolitan Museum Opens Doors to AI-Generated Artwork—and Ignites a Firestorm</h3>
+      <p>Critics and artists clash over a landmark exhibition that blurs the line between human creativity and machine generation.</p>
+      <span class="byline">By Sofia Hernandez</span>
+    </article>
+
+  </div>
+
+  
+  <div class="section-header"><h2>Opinion</h2></div>
+  <div class="two-col">
+
+    <section class="opinion-section">
+      <div class="opinion-grid">
+        <div class="opinion-piece">
+          <div class="opinion-avatar" style="background:#7d3c98">RK</div>
+          <div class="opinion-text">
+            <div class="author">Raj Kumar</div>
+            <h4>The Climate Deal Is Bold. Enforcement Is the Real Test.</h4>
+          </div>
+        </div>
+        <div class="opinion-piece">
+          <div class="opinion-avatar" style="background:#1a5276">AM</div>
+          <div class="opinion-text">
+            <div class="author">Anna Mueller</div>
+            <h4>Why Europe's AI Regulations May Do More Harm Than Good</h4>
+          </div>
+        </div>
+        <div class="opinion-piece">
+          <div class="opinion-avatar" style="background:#1e8449">TJ</div>
+          <div class="opinion-text">
+            <div class="author">Thomas Jefferson III</div>
+            <h4>The Two-Party System Is Failing a Generation of Voters</h4>
+          </div>
+        </div>
+        <div class="opinion-piece">
+          <div class="opinion-avatar" style="background:#b7950b">LC</div>
+          <div class="opinion-text">
+            <div class="author">Lin Chen</div>
+            <h4>Loneliness Is the Public Health Crisis Nobody Talks About</h4>
+          </div>
+        </div>
+        <div class="opinion-piece">
+          <div class="opinion-avatar" style="background:#922b21">DB</div>
+          <div class="opinion-text">
+            <div class="author">David Brooks</div>
+            <h4>We Lost Something When We Stopped Reading Long-Form</h4>
+          </div>
+        </div>
+        <div class="opinion-piece">
+          <div class="opinion-avatar" style="background:#117a65">NP</div>
+          <div class="opinion-text">
+            <div class="author">Nina Petrov</div>
+            <h4>A Feminist Reading of the New Labor Markets</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trending-section">
+      <div class="section-header"><h2>Most Read</h2></div>
+      <ul class="trending-list">
+        <li class="trending-item">
+          <div>
+            <span class="section-label">Climate</span>
+            <h4>What the Geneva Accord Actually Commits Each Country to Doing</h4>
+          </div>
+        </li>
+        <li class="trending-item">
+          <div>
+            <span class="section-label">Technology</span>
+            <h4>The Hidden Environmental Cost of Training AI Models</h4>
+          </div>
+        </li>
+        <li class="trending-item">
+          <div>
+            <span class="section-label">Health</span>
+            <h4>New Study Links Ultra-Processed Foods to Cognitive Decline</h4>
+          </div>
+        </li>
+        <li class="trending-item">
+          <div>
+            <span class="section-label">Politics</span>
+            <h4>Inside the Senate Negotiations That Almost Killed the Infrastructure Bill</h4>
+          </div>
+        </li>
+        <li class="trending-item">
+          <div>
+            <span class="section-label">Science</span>
+            <h4>What Is the Fifth Force? A Physicist Explains</h4>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+
+  
+  <div class="section-header"><h2>More Stories</h2></div>
+  <div class="bottom-row">
+    <div class="bottom-card">
+      <span class="section-label">Sports</span>
+      <h4>India Win Test Series in England for First Time Since 1986</h4>
+      <p>A stunning final-day collapse at Lord's sealed a historic victory for Rohit Sharma's side.</p>
+    </div>
+    <div class="bottom-card">
+      <span class="section-label">Food</span>
+      <h4>The Fermentation Revival Sweeping Restaurant Kitchens Worldwide</h4>
+      <p>Chefs are turning to ancient preservation techniques to coax extraordinary flavors from ordinary ingredients.</p>
+    </div>
+    <div class="bottom-card">
+      <span class="section-label">Travel</span>
+      <h4>Japan Reopens Long-Closed Rural Ryokans to International Guests</h4>
+      <p>Forty historic inns in Tohoku and Kyushu are now accepting bookings after a decade-long renovation programme.</p>
+    </div>
+    <div class="bottom-card">
+      <span class="section-label">Business</span>
+      <h4>How India's Startup Ecosystem Overtook Silicon Valley in Clean Tech Investment</h4>
+      <p>A surge in domestic capital and government incentives has made Hyderabad and Bengaluru global hubs for green innovation.</p>
+    </div>
+  </div>
+
+</div>
+
+
+<div class="newsletter-bar">
+  <div class="newsletter-inner">
+    <div class="newsletter-copy">
+      <h3>The Morning Briefing</h3>
+      <p>Get the day's top stories delivered to your inbox every morning at 6 a.m.</p>
+    </div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address">
+      <button type="button">Subscribe Free</button>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">The Daily Chronicle</div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>News</h5>
+        <ul>
+          <li><a href="#">U.S.</a></li>
+          <li><a href="#">World</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Business</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Science</a></li>
+          <li><a href="#">Health</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Arts</h5>
+        <ul>
+          <li><a href="#">Arts & Culture</a></li>
+          <li><a href="#">Books</a></li>
+          <li><a href="#">Movies</a></li>
+          <li><a href="#">Music</a></li>
+          <li><a href="#">Television</a></li>
+          <li><a href="#">Theatre</a></li>
+          <li><a href="#">Fine Arts</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Living</h5>
+        <ul>
+          <li><a href="#">Food</a></li>
+          <li><a href="#">Travel</a></li>
+          <li><a href="#">Style</a></li>
+          <li><a href="#">Real Estate</a></li>
+          <li><a href="#">Sports</a></li>
+          <li><a href="#">Education</a></li>
+          <li><a href="#">Climate</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#">Newsletter</a></li>
+          <li><a href="#">Podcasts</a></li>
+          <li><a href="#">Apps</a></li>
+          <li><a href="#">The Athletic</a></li>
+          <li><a href="#">Crossword</a></li>
+          <li><a href="#">Games</a></li>
+          <li><a href="#">Cooking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 The Daily Chronicle. All rights reserved. A fictional publication for demonstration purposes.
+    </div>
+  </div>
+</footer>
+
+<script>
+  
+  document.querySelectorAll('nav a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('nav a').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+  });
+
+ 
+  document.querySelector('.newsletter-form button').addEventListener('click', function() {
+    const input = document.querySelector('.newsletter-form input');
+    if (input.value && input.value.includes('@')) {
+      this.textContent = '✓ Subscribed!';
+      this.style.background = '#1e8449';
+      input.value = '';
+      setTimeout(() => {
+        this.textContent = 'Subscribe Free';
+        this.style.background = '';
+      }, 3000);
+    } else {
+      input.style.borderColor = '#c0392b';
+      input.focus();
+      setTimeout(() => input.style.borderColor = '', 2000);
+    }
+  });
+</script>
+</body>
+</html>
